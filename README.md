@@ -31,3 +31,27 @@ digits, 200 lines per file. In C++: `while (file >> x >> y)`.
 - Empirical noise variance of that single draw is about 0.78 of the nominal variance.
 - The two sine endpoints in the clean file are `+-1.22465e-16` (floating-point `sin(pi)`).
 - Clean datasets are the ground truth and are never modified.
+
+## Stress tests (`stress_tests/`)
+
+Two space-separated columns `x y`, no header, `.txt`, 15 decimal places.
+Point counts vary (see file names). x is in [-1, 1] unless stated.
+
+| File | Description |
+|---|---|
+| `basic/sine_{22,70}_points.txt` | sin(pi x), equispaced |
+| `oscillatory/chebyshev_T15_50_points.txt` | 10 T_15(x), Chebyshev-Lobatto points |
+| `oscillatory/irregular_poly_50_points.txt` | degree-15 Chebyshev series with random coefficients |
+| `oscillatory/narrow_fluctuating_50_points.txt` | degree-20 polynomial in t = 10x, x in [-0.1, 0.1] |
+| `benchmarks/1_runge_50_points.txt` | 1/(1+25x^2) |
+| `benchmarks/2_abs_50_points.txt` | abs(x) |
+| `benchmarks/3_sign_50_points.txt` | sign(x) |
+| `benchmarks/4_burst_200_points.txt` | sin(pi x) + exp(-200(x-0.5)^2) sin(40 pi x) |
+| `benchmarks/5_noisy_runge_50_points.txt` | Runge + N(0, 0.05^2), seed 42 |
+| `extreme/x1_highfreq_400.txt` | sin(25 pi x) |
+| `extreme/x2_needle_201.txt` | exp(-2000x^2) |
+| `extreme/x3_chirp_500.txt` | sin(1/(abs(x)+0.02)) |
+| `extreme/x4_nearpole_100.txt` | 1/(1.01-x) |
+| `extreme/x5_gap_100.txt` | sin(3 pi x), 0.51 <= abs(x) <= 1 |
+| `extreme/x6_outliers_50.txt` | sin(pi x), three points shifted by +20 |
+| `extreme/x7_runge_21.txt` | Runge, 21 equispaced points |
